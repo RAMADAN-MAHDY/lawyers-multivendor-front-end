@@ -1,50 +1,42 @@
-Lawyers Multivendor SaaS Platform
-A comprehensive SaaS platform designed for law firms and independent lawyers to manage their cases, employees, and billing. The platform supports a multi-tenant architecture where a Super Admin oversees the entire system, while individual law firms (tenants) manage their own operations.
+# منصة محاماة متعددة المكاتب (SaaS) | Lawyers Multivendor SaaS Platform
 
-Key Features
-Super Admin (Central Platform)
-Manage and monitor all law firms (tenants) on the platform.
+منصة SaaS متعددة المستأجرين (Multi-tenant) تخدم مكاتب المحاماة والمحامين المستقلين: كل مكتب يعمل في مساحة معزولة خاصة به، بينما يشرف مدير المنصة على النظام كله.
 
-Manage subscription plans and billing cycles.
+A multi-tenant SaaS platform for law firms and independent lawyers: each firm works in its own isolated tenant workspace, while a Super Admin oversees the whole platform.
 
-Oversee system-wide activity and reports.
+---
 
-Law Firm / Lawyer (Tenant)
-Case Management: Manage legal cases and documents efficiently.
+## المشكلة والحل بالأرقام | Problem & Solution in Numbers
 
-Employee Management: Manage staff roles and attendance.
+**المشكلة:** مكاتب المحاماة تدير القضايا والموظفين والحضور والفواتير في ملفات متفرقة، ولا يوجد نظام واحد يجمعها مع عزل بيانات كل مكتب عن الآخر.
 
-Attendance & Reports: Track daily work and generate professional reports.
+**الحل:** منصة واحدة بثلاثة مستويات:
 
-Dashboard: Personalized workspace for each law firm.
+- **مدير المنصة (Super Admin):** إدارة كل المكاتب المشتركة، خطط الاشتراك ودورات الفوترة، وتقارير على مستوى النظام.
+- **المكتب / المحامي (Tenant):** إدارة القضايا والمستندات، الموظفين وأدوارهم، الحضور اليومي، وتقارير مهنية، مع لوحة تحكم خاصة بكل مكتب.
+- **عزل كامل بين المستأجرين:** بيانات كل مكتب مستقلة تمامًا عن غيره.
 
-Technical Stack
-Frontend: Next.js (React)
+**Problem:** law firms manage cases, staff, attendance and billing across scattered files, with no single system that also isolates each firm's data.
 
-Styling: Tailwind CSS
+**Solution:** one platform with three levels: a Super Admin managing all tenant firms, subscription plans and system-wide reports; firm workspaces for case and document management, staff roles, daily attendance and professional reports; and complete tenant data isolation.
 
-API Communication: Axios
+---
 
-State Management: Zustand
+## التقنيات | Tech Stack
 
-Getting Started
-Clone the repository:
-git clone https://github.com/dina-abaza/lawyers-multivendor.git
-cd lawyers-multivendor
+- **Next.js (App Router) + React + TypeScript**
+- **Tailwind CSS** styling
+- Tenant-aware routing: `(tenant)` route groups
+- Backend API in a separate private repository
 
-Install dependencies:
+## التشغيل محليًا | Run Locally
+
+```bash
 npm install
-
-Environment Variables:
-Create a .env.local file in the root directory and add your backend API URL:
-NEXT_PUBLIC_API_URL=your_backend_api_url_here
-
-Run the development server:
 npm run dev
+```
 
-Contribution
-Fork the repository.
+---
 
-Create a new branch for your feature.
-
-Submit a Pull Request for review.
+> هذا المستودع هو الواجهة الأمامية للمنصة. الخادم الخلفي خاص (Private).
+> This repository holds the platform front-end. The backend is private.
